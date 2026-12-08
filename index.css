@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #09090f;
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+}
+
+/* Clear, high-contrast keyboard focus across all interactive controls */
+:where(button, a, input, select, textarea, [role="tab"], [tabindex]):focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22);
+}
+
+/* Subtle custom scrollbars matching dark purple aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27273a;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5b21b6;
+}
+
+/* Consistent 3D hover-and-press effect ONLY on clickable controls */
+:where(button:not(:disabled):not(.velora-inline-link), a.velora-btn, .velora-interactive) {
+  -webkit-tap-highlight-color: transparent;
+  transform-style: preserve-3d;
+  transition:
+    transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(button:not(:disabled):not(.velora-inline-link), a.velora-btn):hover {
+    transform: perspective(750px) rotateX(var(--velora-rx, 0deg)) rotateY(var(--velora-ry, 0deg))
+      translate3d(0, -3px, 0) scale(1.012);
+    border-color: rgba(167, 139, 250, 0.55);
+    box-shadow:
+      0 12px 26px -10px rgba(139, 92, 246, 0.42),
+      0 8px 16px -6px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(139, 92, 246, 0.2);
+  }
+
+  .velora-interactive:hover {
+    transform: perspective(900px) rotateX(var(--velora-rx, 0deg)) rotateY(var(--velora-ry, 0deg))
+      translate3d(0, -3px, 0) scale(1.008);
+    border-color: rgba(167, 139, 250, 0.52);
+    box-shadow:
+      0 14px 30px -12px rgba(139, 92, 246, 0.4),
+      0 10px 20px -8px rgba(0, 0, 0, 0.68),
+      0 0 0 1px rgba(139, 92, 246, 0.18);
+  }
+}
+
+/* Crisp pressed state on mouse click and touch tap */
+:where(button:not(:disabled):not(.velora-inline-link), a.velora-btn, .velora-interactive):active {
+  transform: perspective(750px) rotateX(0deg) rotateY(0deg) translate3d(0, 1.5px, 0) scale(0.97);
+  box-shadow:
+    0 4px 12px -4px rgba(139, 92, 246, 0.34),
+    0 2px 6px -2px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(167, 139, 250, 0.3);
+  transition-duration: 90ms;
+}
+
+@media (hover: none), (pointer: coarse) {
+  :where(button:not(:disabled):not(.velora-inline-link), a.velora-btn, .velora-interactive):active {
+    transform: translate3d(0, 1.5px, 0) scale(0.968);
+    box-shadow:
+      0 0 0 2px rgba(139, 92, 246, 0.36),
+      0 6px 14px -6px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Inline prose link buttons stay flush inside paragraphs */
+.velora-inline-link {
+  transition: color 150ms ease, opacity 150ms ease;
+}
+
+.velora-inline-link:active {
+  opacity: 0.75;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  :where(button:not(:disabled):not(.velora-inline-link), a.velora-btn, .velora-interactive) {
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease,
+      box-shadow 120ms ease !important;
+  }
+
+  :where(button:not(:disabled):not(.velora-inline-link), a.velora-btn, .velora-interactive):hover,
+  :where(button:not(:disabled):not(.velora-inline-link), a.velora-btn, .velora-interactive):active {
+    transform: none !important;
+  }
+}
+
+/* Keep inputs 16px on mobile to avoid iOS Safari auto-zoom */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
